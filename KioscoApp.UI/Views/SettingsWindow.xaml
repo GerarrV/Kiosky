@@ -1,0 +1,8 @@
+<Window x:Class="KioscoApp.UI.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configuración" Height="500" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="12">
+        <TextBlock Text="Configuración - Placeholder" FontSize="18" FontWeight="Bold"/>
+    </Grid>
+</Window>

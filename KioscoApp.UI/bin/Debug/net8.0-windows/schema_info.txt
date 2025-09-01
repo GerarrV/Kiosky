@@ -1,0 +1,92 @@
+SQLite schema dump - 2025-09-01 13:40:49
+Tables:
+- CashMovements
+- CashSessions
+- Products
+- PurchaseDetails
+- Purchases
+- SaleDetails
+- Sales
+- Suppliers
+- Users
+- sqlite_sequence
+
+Table: CashMovements
+  0: Id INTEGER NOT NULL default() PK
+  1: Date TEXT NOT NULL default() 
+  2: Type INTEGER NOT NULL default() 
+  3: Amount decimal(18,2) NOT NULL default() 
+  4: Description TEXT NULL default() 
+
+Table: CashSessions
+  0: Id INTEGER NOT NULL default() PK
+  1: OpenedAt TEXT NOT NULL default() 
+  2: ClosedAt TEXT NULL default() 
+  3: OpeningAmount TEXT NOT NULL default() 
+  4: ClosingAmount TEXT NULL default() 
+
+Table: Products
+  0: Id INTEGER NOT NULL default() PK
+  1: Barcode TEXT NOT NULL default() 
+  2: Name TEXT NOT NULL default() 
+  3: Category TEXT NOT NULL default() 
+  4: PurchasePrice decimal(18,2) NOT NULL default() 
+  5: SalePrice decimal(18,2) NOT NULL default() 
+  6: Stock INTEGER NOT NULL default() 
+  7: StockMinimum INTEGER NOT NULL default() 
+  8: StockMaximum INTEGER NULL default() 
+  9: SupplierId INTEGER NULL default() 
+  10: IsActive INTEGER NOT NULL default() 
+  11: Brand TEXT NULL default() 
+  12: CreatedAt TEXT NOT NULL default() 
+  13: ExpirationDate TEXT NULL default() 
+  14: IsFeatured INTEGER NOT NULL default() 
+  15: MainImagePath TEXT NULL default() 
+
+Table: PurchaseDetails
+  0: Id INTEGER NOT NULL default() PK
+  1: PurchaseId INTEGER NOT NULL default() 
+  2: ProductId INTEGER NOT NULL default() 
+  3: Quantity INTEGER NOT NULL default() 
+  4: UnitCost decimal(18,2) NOT NULL default() 
+  5: LineTotal decimal(18,2) NOT NULL default() 
+
+Table: Purchases
+  0: Id INTEGER NOT NULL default() PK
+  1: Date TEXT NOT NULL default() 
+  2: SupplierId INTEGER NOT NULL default() 
+  3: Total decimal(18,2) NOT NULL default() 
+
+Table: SaleDetails
+  0: Id INTEGER NOT NULL default() PK
+  1: SaleId INTEGER NOT NULL default() 
+  2: ProductId INTEGER NOT NULL default() 
+  3: Quantity INTEGER NOT NULL default() 
+  4: UnitPrice decimal(18,2) NOT NULL default() 
+  5: LineTotal decimal(18,2) NOT NULL default() 
+
+Table: Sales
+  0: Id INTEGER NOT NULL default() PK
+  1: Date TEXT NOT NULL default() 
+  2: Total decimal(18,2) NOT NULL default() 
+  3: PaymentMethod INTEGER NOT NULL default() 
+  4: UserId INTEGER NULL default() 
+
+Table: Suppliers
+  0: Id INTEGER NOT NULL default() PK
+  1: Name TEXT NOT NULL default() 
+  2: Phone TEXT NULL default() 
+  3: Email TEXT NULL default() 
+  4: Address TEXT NULL default() 
+
+Table: Users
+  0: Id INTEGER NOT NULL default() PK
+  1: Username TEXT NOT NULL default() 
+  2: PasswordHash TEXT NOT NULL default() 
+  3: Role TEXT NOT NULL default() 
+  4: IsActive INTEGER NOT NULL default() 
+
+Table: sqlite_sequence
+  0: name  NULL default() 
+  1: seq  NULL default() 
+
