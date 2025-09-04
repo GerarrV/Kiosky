@@ -6,19 +6,75 @@
         <conv:StockAlertConverter x:Key="StockAlertConverter"/>
     </UserControl.Resources>
     <DockPanel>
-        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12">
-            <TextBox x:Name="TxtSearch" Width="260" Height="28" VerticalAlignment="Center" KeyDown="OnSearchBoxKeyDown"/>
-            <ComboBox x:Name="CmbCategory" Width="180" Height="28" Margin="8,0,0,0" VerticalAlignment="Center"/>
-            <Button Content="Buscar" Width="90" Height="28" Margin="8,0,0,0" Click="OnSearch"/>
-            <Button Content="Refrescar" Width="90" Height="28" Margin="8,0,0,0" Click="OnRefresh"/>
-            <Separator Width="16"/>
-            <Button Content="Nuevo" Width="90" Height="28" Click="OnNew"/>
-            <Button Content="Editar" Width="90" Height="28" Margin="8,0,0,0" Click="OnEdit"/>
-            <Button Content="Eliminar" Width="90" Height="28" Margin="8,0,0,0" Click="OnDelete"/>
-            <Separator Width="16"/>
-            <Button Content="Importar CSV" Width="110" Height="28" Click="OnImportCsv"/>
-            <Button Content="Exportar CSV" Width="110" Height="28" Margin="8,0,0,0" Click="OnExportCsv"/>
-        </StackPanel>
+        <WrapPanel DockPanel.Dock="Top" Margin="8" VerticalAlignment="Top" ItemHeight="28">
+            <TextBox x:Name="TxtSearch" Width="220" Height="28" VerticalAlignment="Center" KeyDown="OnSearchBoxKeyDown" TextChanged="OnSearchTextChanged"/>
+            <Button Padding="8,0" Height="28" Margin="6,0,0,0" Click="OnSearch" ToolTip="Buscar (Enter)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Buscar"/>
+                </StackPanel>
+            </Button>
+            <ComboBox x:Name="CmbCategory" Width="150" Height="28" Margin="6,0,0,0" VerticalAlignment="Center" SelectionChanged="OnFilterChanged"/>
+            <ComboBox x:Name="CmbSupplierFilter" Width="160" Height="28" Margin="6,0,0,0" VerticalAlignment="Center" SelectionChanged="OnFilterChanged" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+            <CheckBox x:Name="ChkOnlyActive" Content="Activos" IsChecked="True" Margin="6,0,0,0" VerticalAlignment="Center" Checked="OnFilterChanged" Unchecked="OnFilterChanged"/>
+            <CheckBox x:Name="ChkFeatured" Content="Destacados" Margin="6,0,0,0" VerticalAlignment="Center" Checked="OnFilterChanged" Unchecked="OnFilterChanged"/>
+            <ComboBox x:Name="CmbExpiring" Width="130" Height="28" Margin="6,0,0,0" VerticalAlignment="Center" SelectionChanged="OnFilterChanged">
+                <ComboBoxItem Content="(Vencimientos)" IsSelected="True"/>
+                <ComboBoxItem Content="7 días"/>
+                <ComboBoxItem Content="15 días"/>
+                <ComboBoxItem Content="30 días"/>
+            </ComboBox>
+            <Button Padding="8,0" Height="28" Margin="6,0,0,0" Click="OnRefresh" ToolTip="Refrescar">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Refrescar"/>
+                </StackPanel>
+            </Button>
+            <Separator Width="8"/>
+            <Button Padding="8,0" Height="28" Click="OnNew" ToolTip="Nuevo">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Nuevo"/>
+                </StackPanel>
+            </Button>
+            <Button Padding="8,0" Height="28" Margin="6,0,0,0" Click="OnEdit" ToolTip="Editar">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Editar"/>
+                </StackPanel>
+            </Button>
+            <Button Padding="8,0" Height="28" Margin="6,0,0,0" Click="OnDelete" ToolTip="Eliminar">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Eliminar"/>
+                </StackPanel>
+            </Button>
+            <Button Padding="8,0" Height="28" Margin="6,0,0,0" Click="OnAdjustStock" ToolTip="Ajustar stock">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Ajustar"/>
+                </StackPanel>
+            </Button>
+            <Button Padding="8,0" Height="28" Margin="6,0,0,0" Click="OnViewStockHistory" ToolTip="Ver historial de stock">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE81C;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Historial"/>
+                </StackPanel>
+            </Button>
+            <Separator Width="8"/>
+            <Button Padding="8,0" Height="28" Click="OnImportCsv" ToolTip="Importar CSV">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE898;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Importar CSV"/>
+                </StackPanel>
+            </Button>
+            <Button Padding="8,0" Height="28" Margin="6,0,0,0" Click="OnExportCsv" ToolTip="Exportar CSV">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;" Margin="0,0,6,0"/>
+                    <TextBlock Text="Exportar CSV"/>
+                </StackPanel>
+            </Button>
+        </WrapPanel>
 
         <DataGrid x:Name="GridProducts" Margin="12" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                   AlternatingRowBackground="#FFF6F8FB" HeadersVisibility="Column" MouseDoubleClick="OnRowDoubleClick">

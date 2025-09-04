@@ -1,0 +1,35 @@
+<Window x:Class="KioscoApp.UI.Views.AdjustStockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ajustar stock" Height="240" Width="380" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Tipo de movimiento:" VerticalAlignment="Center" Margin="0,0,8,8"/>
+        <ComboBox x:Name="CmbType" Grid.Row="0" Grid.Column="1" Height="28" Margin="0,0,0,8">
+            <ComboBoxItem Tag="In" Content="Entrada"/>
+            <ComboBoxItem Tag="Out" Content="Salida"/>
+            <ComboBoxItem Tag="Adjustment" Content="Ajuste (setear)"/>
+        </ComboBox>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Cantidad:" VerticalAlignment="Center" Margin="0,0,8,8"/>
+        <TextBox x:Name="TxtQuantity" Grid.Row="1" Grid.Column="1" Height="28" Margin="0,0,0,8"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Nota:" VerticalAlignment="Top" Margin="0,0,8,8"/>
+        <TextBox x:Name="TxtNote" Grid.Row="2" Grid.Column="1" Height="80" AcceptsReturn="True" TextWrapping="Wrap"/>
+
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Aceptar" Width="100" Height="30" Margin="0,0,8,0" IsDefault="True" Click="OnOk"/>
+            <Button Content="Cancelar" Width="100" Height="30" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

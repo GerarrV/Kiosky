@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.UI\\KioscoApp.UI.csproj": {}
+    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.UI\\KioscoApp.UI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Application\\KioscoApp.Application.csproj": {
+    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Application\\KioscoApp.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Application\\KioscoApp.Application.csproj",
+        "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Application\\KioscoApp.Application.csproj",
         "projectName": "KioscoApp.Application",
-        "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Application\\KioscoApp.Application.csproj",
+        "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Application\\KioscoApp.Application.csproj",
         "packagesPath": "C:\\Users\\ofici\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Application\\obj\\",
+        "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\ofici\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -26,8 +26,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj": {
-                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj"
+              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj": {
+                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj"
               }
             }
           }
@@ -72,14 +72,14 @@
         }
       }
     },
-    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj": {
+    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj",
         "projectName": "KioscoApp.Domain",
-        "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj",
+        "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj",
         "packagesPath": "C:\\Users\\ofici\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\obj\\",
+        "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\ofici\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -130,14 +130,14 @@
         }
       }
     },
-    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj": {
+    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj",
         "projectName": "KioscoApp.Infrastructure",
-        "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj",
+        "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\ofici\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\ofici\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -152,11 +152,11 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Application\\KioscoApp.Application.csproj": {
-                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Application\\KioscoApp.Application.csproj"
+              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Application\\KioscoApp.Application.csproj": {
+                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Application\\KioscoApp.Application.csproj"
               },
-              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj": {
-                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj"
+              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj": {
+                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj"
               }
             }
           }
@@ -217,14 +217,14 @@
         }
       }
     },
-    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.UI\\KioscoApp.UI.csproj": {
+    "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.UI\\KioscoApp.UI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.UI\\KioscoApp.UI.csproj",
+        "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.UI\\KioscoApp.UI.csproj",
         "projectName": "KioscoApp.UI",
-        "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.UI\\KioscoApp.UI.csproj",
+        "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.UI\\KioscoApp.UI.csproj",
         "packagesPath": "C:\\Users\\ofici\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.UI\\obj\\",
+        "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.UI\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\ofici\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -239,11 +239,11 @@
           "net8.0-windows7.0": {
             "targetAlias": "net8.0-windows",
             "projectReferences": {
-              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Application\\KioscoApp.Application.csproj": {
-                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Application\\KioscoApp.Application.csproj"
+              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Application\\KioscoApp.Application.csproj": {
+                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Application\\KioscoApp.Application.csproj"
               },
-              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj"
+              "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Infrastructure\\KioscoApp.Infrastructure.csproj"
               }
             }
           }

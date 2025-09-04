@@ -22,6 +22,9 @@ public static class DbInitializer
             await CreateSchemaAsync(context);
         }
 
+        // Ensure StockMovements table exists even if DB wasn't recreated
+        await EnsureStockMovementsAsync(context);
+
         if (!await context.Suppliers.AnyAsync())
         {
             var supplier = new Supplier { Name = "Proveedor Demo", Email = "proveedor@demo.com", Phone = "+54 11 1234-5678", Address = "Av. Siempre Viva 123" };
@@ -119,6 +122,16 @@ CREATE TABLE IF NOT EXISTS Purchases (
     FOREIGN KEY (SupplierId) REFERENCES Suppliers(Id)
 );
 
+CREATE TABLE IF NOT EXISTS StockMovements (
+    Id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ProductId INTEGER NOT NULL,
+    Date TEXT NOT NULL,
+    Type INTEGER NOT NULL,
+    Quantity INTEGER NOT NULL,
+    Note TEXT NULL,
+    FOREIGN KEY (ProductId) REFERENCES Products(Id)
+);
+
 PRAGMA foreign_keys=ON;";
 
         await using var conn = context.Database.GetDbConnection();
@@ -214,6 +227,31 @@ PRAGMA foreign_keys=ON;";
         catch
         {
             // Best-effort; ignore logging failures
+        }
+    }
+
+    private static async Task EnsureStockMovementsAsync(KioscoDbContext context)
+    {
+        try
+        {
+            await using var conn = context.Database.GetDbConnection();
+            if (conn.State != ConnectionState.Open)
+                await conn.OpenAsync();
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText = @"CREATE TABLE IF NOT EXISTS StockMovements (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ProductId INTEGER NOT NULL,
+                Date TEXT NOT NULL,
+                Type INTEGER NOT NULL,
+                Quantity INTEGER NOT NULL,
+                Note TEXT NULL,
+                FOREIGN KEY (ProductId) REFERENCES Products(Id)
+            );";
+            await cmd.ExecuteNonQueryAsync();
+        }
+        catch
+        {
+            // ignore
         }
     }
 }

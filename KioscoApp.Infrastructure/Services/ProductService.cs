@@ -31,12 +31,34 @@ public class ProductService : IProductService
                 var c = filter.Category.Trim().ToLower();
                 q = q.Where(p => p.Category.ToLower() == c);
             }
+            if (filter.IsActive.HasValue)
+            {
+                q = q.Where(p => p.IsActive == filter.IsActive.Value);
+            }
+            if (filter.IsFeatured.HasValue && filter.IsFeatured.Value)
+            {
+                q = q.Where(p => p.IsFeatured);
+            }
+            if (filter.SupplierId.HasValue)
+            {
+                var sid = filter.SupplierId.Value;
+                q = q.Where(p => p.SupplierId == sid);
+            }
+            if (filter.ExpiringInDays.HasValue && filter.ExpiringInDays.Value > 0)
+            {
+                var today = DateTime.Today;
+                var limit = today.AddDays(filter.ExpiringInDays.Value);
+                q = q.Where(p => p.ExpirationDate != null && p.ExpirationDate <= limit && p.ExpirationDate >= today);
+            }
         }
         return await q.OrderBy(p => p.Name).ToListAsync(ct);
     }
 
     public async Task<Product?> GetByIdAsync(int id, CancellationToken ct = default)
         => await _db.Products.FirstOrDefaultAsync(p => p.Id == id, ct);
+
+    public async Task<Product?> GetByBarcodeAsync(string barcode, CancellationToken ct = default)
+        => await _db.Products.FirstOrDefaultAsync(p => p.Barcode == barcode, ct);
 
     public async Task<Product> CreateAsync(Product product, CancellationToken ct = default)
     {

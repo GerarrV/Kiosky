@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KioscoApp.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7819dffcc57fe69a79867cb7f68b5a59e7156c33")]
 [assembly: System.Reflection.AssemblyProductAttribute("KioscoApp.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KioscoApp.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

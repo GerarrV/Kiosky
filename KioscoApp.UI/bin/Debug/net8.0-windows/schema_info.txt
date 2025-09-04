@@ -1,4 +1,4 @@
-SQLite schema dump - 2025-09-01 13:40:49
+SQLite schema dump - 2025-09-03 11:48:27
 Tables:
 - CashMovements
 - CashSessions
@@ -7,6 +7,7 @@ Tables:
 - Purchases
 - SaleDetails
 - Sales
+- StockMovements
 - Suppliers
 - Users
 - sqlite_sequence
@@ -71,6 +72,14 @@ Table: Sales
   2: Total decimal(18,2) NOT NULL default() 
   3: PaymentMethod INTEGER NOT NULL default() 
   4: UserId INTEGER NULL default() 
+
+Table: StockMovements
+  0: Id INTEGER NULL default() PK
+  1: ProductId INTEGER NOT NULL default() 
+  2: Date TEXT NOT NULL default() 
+  3: Type INTEGER NOT NULL default() 
+  4: Quantity INTEGER NOT NULL default() 
+  5: Note TEXT NULL default() 
 
 Table: Suppliers
   0: Id INTEGER NOT NULL default() PK

@@ -14,6 +14,7 @@ public class KioscoDbContext : DbContext
     public DbSet<Purchase> Purchases => Set<Purchase>();
     public DbSet<PurchaseDetail> PurchaseDetails => Set<PurchaseDetail>();
     public DbSet<CashMovement> CashMovements => Set<CashMovement>();
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
     public KioscoDbContext(DbContextOptions<KioscoDbContext> options) : base(options) { }
     public KioscoDbContext() { }

@@ -31,7 +31,7 @@ public partial class MainWindow : Window
         => MainContent.Content = new Views.ProductsPage();
 
     private void OpenSales(object sender, RoutedEventArgs e)
-        => MainContent.Content = new TextBlock { Text = "Ventas (POS) - próximamente", Margin = new Thickness(16) };
+        => MainContent.Content = new Views.SalesPage();
 
     private void OpenCash(object sender, RoutedEventArgs e)
         => MainContent.Content = new TextBlock { Text = "Caja - próximamente", Margin = new Thickness(16) };

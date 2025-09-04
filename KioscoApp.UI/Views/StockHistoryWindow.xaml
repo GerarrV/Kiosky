@@ -1,0 +1,16 @@
+<Window x:Class="KioscoApp.UI.Views.StockHistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Historial de stock" Height="420" Width="620" WindowStartupLocation="CenterOwner">
+    <DockPanel>
+        <TextBlock x:Name="TxtTitle" DockPanel.Dock="Top" Margin="12" FontWeight="Bold"/>
+        <DataGrid x:Name="GridHistory" Margin="12" IsReadOnly="True" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Fecha" Binding="{Binding Date, StringFormat=dd/MM/yyyy HH:mm}" Width="160"/>
+                <DataGridTextColumn Header="Tipo" Binding="{Binding Type}" Width="120"/>
+                <DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity}" Width="*"/>
+                <DataGridTextColumn Header="Nota" Binding="{Binding Note}" Width="2*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

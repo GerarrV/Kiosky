@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using KioscoApp.Application.Services;
 using KioscoApp.Domain.Entities;
+using KioscoApp.Domain.Enums;
 using KioscoApp.Infrastructure.Services;
 using Microsoft.Win32;
 
@@ -16,7 +17,10 @@ namespace KioscoApp.UI.Views;
 public partial class ProductsPage : UserControl
 {
     private readonly IProductService _service = new ProductService();
+    private readonly ISupplierService _supplierService = new SupplierService();
+    private readonly IStockService _stockService = new StockService();
     private readonly ObservableCollection<Product> _items = new();
+    private System.Threading.CancellationTokenSource? _debounceCts;
 
     public ProductsPage()
     {
@@ -25,9 +29,45 @@ public partial class ProductsPage : UserControl
         Loaded += OnLoaded;
     }
 
+    private async void OnAdjustStock(object sender, RoutedEventArgs e)
+    {
+        var sel = SelectedProduct;
+        if (sel == null)
+        {
+            MessageBox.Show("Seleccioná un producto primero.");
+            return;
+        }
+
+        var dlg = new AdjustStockWindow { Owner = Window.GetWindow(this) };
+        if (dlg.ShowDialog() == true)
+        {
+            try
+            {
+                await _stockService.AdjustAsync(sel.Id, dlg.SelectedType, dlg.Quantity, dlg.Note);
+                await LoadDataAsync();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"No se pudo ajustar el stock: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+    }
+
+    private void OnViewStockHistory(object sender, RoutedEventArgs e)
+    {
+        var sel = SelectedProduct;
+        if (sel == null)
+        {
+            MessageBox.Show("Seleccioná un producto primero.");
+            return;
+        }
+        var w = new StockHistoryWindow(sel) { Owner = Window.GetWindow(this) };
+        w.ShowDialog();
+    }
     private async void OnLoaded(object sender, RoutedEventArgs e)
     {
         await LoadCategoriesAsync();
+        await LoadSuppliersAsync();
         await LoadDataAsync();
     }
 
@@ -45,7 +85,11 @@ public partial class ProductsPage : UserControl
             var filter = new ProductFilter
             {
                 Text = string.IsNullOrWhiteSpace(TxtSearch.Text) ? null : TxtSearch.Text,
-                Category = (CmbCategory.SelectedItem as string) == "(Todas)" ? null : CmbCategory.SelectedItem as string
+                Category = (CmbCategory.SelectedItem as string) == "(Todas)" ? null : CmbCategory.SelectedItem as string,
+                IsActive = ChkOnlyActive.IsChecked == true ? true : null,
+                IsFeatured = ChkFeatured.IsChecked == true ? true : null,
+                ExpiringInDays = GetExpiringDays(),
+                SupplierId = (CmbSupplierFilter?.SelectedValue is int sid && sid > 0) ? sid : null
             };
             var list = await _service.GetAllAsync(filter);
             _items.Clear();
@@ -59,10 +103,40 @@ public partial class ProductsPage : UserControl
 
     private async void OnSearch(object sender, RoutedEventArgs e) => await LoadDataAsync();
 
+    private async void OnSearchTextChanged(object sender, TextChangedEventArgs e)
+    {
+        DebouncedLoad();
+    }
+
+    private async void OnFilterChanged(object? sender, RoutedEventArgs e)
+    {
+        DebouncedLoad();
+    }
+
+    private void DebouncedLoad(int delayMs = 300)
+    {
+        _debounceCts?.Cancel();
+        var cts = new System.Threading.CancellationTokenSource();
+        _debounceCts = cts;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(delayMs, cts.Token);
+                await System.Windows.Application.Current.Dispatcher.InvokeAsync(async () => await LoadDataAsync());
+            }
+            catch (TaskCanceledException) { }
+        });
+    }
+
     private async void OnRefresh(object sender, RoutedEventArgs e)
     {
         TxtSearch.Text = string.Empty;
         if (CmbCategory.Items.Count > 0) CmbCategory.SelectedIndex = 0;
+        if (CmbSupplierFilter != null && CmbSupplierFilter.Items.Count > 0) CmbSupplierFilter.SelectedIndex = 0;
+        ChkOnlyActive.IsChecked = true;
+        ChkFeatured.IsChecked = false;
+        if (CmbExpiring != null) CmbExpiring.SelectedIndex = 0;
         await LoadDataAsync();
     }
 
@@ -153,7 +227,11 @@ public partial class ProductsPage : UserControl
                 var bytes = await _service.ExportCsvAsync(new ProductFilter
                 {
                     Text = string.IsNullOrWhiteSpace(TxtSearch.Text) ? null : TxtSearch.Text,
-                    Category = (CmbCategory.SelectedItem as string) == "(Todas)" ? null : CmbCategory.SelectedItem as string
+                    Category = (CmbCategory.SelectedItem as string) == "(Todas)" ? null : CmbCategory.SelectedItem as string,
+                    IsActive = ChkOnlyActive.IsChecked == true ? true : null,
+                    IsFeatured = ChkFeatured.IsChecked == true ? true : null,
+                    ExpiringInDays = GetExpiringDays(),
+                    SupplierId = (CmbSupplierFilter?.SelectedValue is int sid && sid > 0) ? sid : null
                 });
                 await File.WriteAllBytesAsync(sfd.FileName, bytes);
                 MessageBox.Show("Exportado");
@@ -162,6 +240,34 @@ public partial class ProductsPage : UserControl
             {
                 MessageBox.Show($"Error al exportar CSV: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
+        }
+    }
+
+    private int? GetExpiringDays()
+    {
+        if (CmbExpiring?.SelectedItem is ComboBoxItem item)
+        {
+            var content = item.Content?.ToString() ?? string.Empty;
+            if (content.Contains("7")) return 7;
+            if (content.Contains("15")) return 15;
+            if (content.Contains("30")) return 30;
+        }
+        return null;
+    }
+
+    private async Task LoadSuppliersAsync()
+    {
+        try
+        {
+            var list = await _supplierService.GetAllAsync();
+            // Insert "(Todos)" option
+            list.Insert(0, new Supplier { Id = 0, Name = "(Todos)" });
+            CmbSupplierFilter.ItemsSource = list;
+            CmbSupplierFilter.SelectedIndex = 0;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Error cargando proveedores: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 

@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:KioscoApp.UI"
         mc:Ignorable="d"
-        Title="KioscoApp - Dashboard" Height="700" Width="1200" WindowStartupLocation="CenterScreen" Background="#FFF7F9FC">
+        Title="Kiosky - Dashboard" Height="700" Width="1200" WindowStartupLocation="CenterScreen" Background="#FFF7F9FC">
     <Window.Resources>
         <!-- Palette -->
         <SolidColorBrush x:Key="PrimaryBrush" Color="#0D47A1"/>
@@ -67,7 +67,7 @@
 
             <!-- Brand -->
             <StackPanel Orientation="Vertical" Margin="16,20" Grid.Row="0">
-                <TextBlock Text="KioscoApp" Foreground="White" FontSize="20" FontWeight="Bold"/>
+                <TextBlock Text="Kiosky" Foreground="White" FontSize="20" FontWeight="Bold"/>
                 <TextBlock Text="Gestión de Kiosco" Foreground="#CCFFFFFF"/>
             </StackPanel>
 

@@ -9,3 +9,15 @@ C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\KioscoApp.Domain\obj\
 C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\KioscoApp.Domain\obj\Debug\net8.0\refint\KioscoApp.Domain.dll
 C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\KioscoApp.Domain\obj\Debug\net8.0\KioscoApp.Domain.pdb
 C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\KioscoApp.Domain\obj\Debug\net8.0\ref\KioscoApp.Domain.dll
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\bin\Debug\net8.0\KioscoApp.Domain.deps.json
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\bin\Debug\net8.0\KioscoApp.Domain.dll
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\bin\Debug\net8.0\KioscoApp.Domain.pdb
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\KioscoApp.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\KioscoApp.Domain.AssemblyInfoInputs.cache
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\KioscoApp.Domain.AssemblyInfo.cs
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\KioscoApp.Domain.csproj.CoreCompileInputs.cache
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\KioscoApp.Domain.sourcelink.json
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\KioscoApp.Domain.dll
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\refint\KioscoApp.Domain.dll
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\KioscoApp.Domain.pdb
+C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\obj\Debug\net8.0\ref\KioscoApp.Domain.dll

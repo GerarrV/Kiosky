@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj",
+      "projectUniqueName": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj",
       "projectName": "KioscoApp.Domain",
-      "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\KioscoApp.Domain.csproj",
+      "projectPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\KioscoApp.Domain.csproj",
       "packagesPath": "C:\\Users\\ofici\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\KioscoApp.Domain\\obj\\",
+      "outputPath": "C:\\Users\\ofici\\OneDrive\\Otros\\Escritorio\\gestion de kiosco\\Kiosky\\KioscoApp.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\ofici\\AppData\\Roaming\\NuGet\\NuGet.Config"

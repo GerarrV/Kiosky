@@ -8,6 +8,6 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = KioscoApp.Domain
-build_property.ProjectDir = C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\KioscoApp.Domain\
+build_property.ProjectDir = C:\Users\ofici\OneDrive\Otros\Escritorio\gestion de kiosco\Kiosky\KioscoApp.Domain\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 

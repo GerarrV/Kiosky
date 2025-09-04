@@ -4,6 +4,8 @@ using System.IO;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using KioscoApp.Domain.Entities;
+using KioscoApp.Application.Services;
+using KioscoApp.Infrastructure.Services;
 using Microsoft.Win32;
 
 namespace KioscoApp.UI.Views;
@@ -11,6 +13,8 @@ namespace KioscoApp.UI.Views;
 public partial class ProductFormWindow : Window
 {
     public Product? ResultProduct { get; private set; }
+    private readonly ISupplierService _supplierService = new SupplierService();
+    private int? _initialSupplierId;
 
     public ProductFormWindow()
     {
@@ -30,6 +34,7 @@ public partial class ProductFormWindow : Window
         TxtMax.Text = existing.StockMaximum?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
         TxtBrand.Text = existing.Brand ?? string.Empty;
         DtExpiration.SelectedDate = existing.ExpirationDate?.Date;
+        _initialSupplierId = existing.SupplierId;
         ChkFeatured.IsChecked = existing.IsFeatured;
         if (!string.IsNullOrWhiteSpace(existing.MainImagePath))
         {
@@ -39,11 +44,29 @@ public partial class ProductFormWindow : Window
         UpdateMargin();
     }
 
-    private void OnWindowLoaded(object sender, RoutedEventArgs e)
+    private async void OnWindowLoaded(object sender, RoutedEventArgs e)
     {
+        await LoadSuppliersAsync();
+        if (_initialSupplierId.HasValue)
+        {
+            CmbSupplier.SelectedValue = _initialSupplierId.Value;
+        }
         // Focus first field for faster data entry
         TxtBarcode.Focus();
         TxtBarcode.SelectAll();
+    }
+
+    private async Task LoadSuppliersAsync()
+    {
+        try
+        {
+            var list = await _supplierService.GetAllAsync();
+            CmbSupplier.ItemsSource = list;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"No se pudieron cargar los proveedores: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private void OnSave(object sender, RoutedEventArgs e)
@@ -122,7 +145,8 @@ public partial class ProductFormWindow : Window
             Brand = string.IsNullOrWhiteSpace(TxtBrand.Text) ? null : TxtBrand.Text.Trim(),
             ExpirationDate = expiration,
             IsFeatured = ChkFeatured.IsChecked == true,
-            MainImagePath = imagePath
+            MainImagePath = imagePath,
+            SupplierId = CmbSupplier.SelectedValue is int id ? id : null
         };
         DialogResult = true;
     }
